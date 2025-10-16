@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Todo List App</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f7f7f7;
+            color: #333;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 600px;
+            margin: 0 auto;
+            background-color: #fff;
+            padding: 20px;
+            border-radius: 5px;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+        }
+
+        .dark-mode {
+            background-color: #333;
+            color: #fff;
+        }
+
+        .todo-item {
+            margin: 5px 0;
+            display: flex;
+        }
+
+        .todo-item input[type="checkbox"] {
+            margin-right: 10px;
+        }
+
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <h1>Todo List</h1>
+        <div class="toggle-container">
+            <label for="dark-mode-toggle">Dark Mode</label>
+            <input type="checkbox" id="dark-mode-toggle">
+        </div>
+        <ul id="todo-list"></ul>
+        <input type="text" id="todo-input" placeholder="Add a new todo">
+        <button id="add-button">Add</button>
+    </div>
+
+    <script>
+        const darkModeToggle = document.getElementById('dark-mode-toggle');
+        const container = document.querySelector('.container');
+        darkModeToggle.addEventListener('change', () => {
+            container.classList.toggle('dark-mode');
+        });
+
+        const todoList = document.getElementById('todo-list');
+        const todoInput = document.getElementById('todo-input');
+        const addButton = document.getElementById('add-button');
+
+        addButton.addEventListener('click', () => {
+            const todoText = todoInput.value;
+            if (todoText) {
+                const todoItem = document.createElement('li');
+                todoItem.classList.add('todo-item');
+                todoItem.innerHTML = `
+                <input type="checkbox">
+                <span>${todoText}</span>
+                `;
+                todoList.appendChild(todoItem);
+                todoInput.value = '';
+            }
+        });
+    </script>
+</body>
+
+</html>
